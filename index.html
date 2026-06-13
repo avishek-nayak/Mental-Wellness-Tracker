@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Settle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     Design tokens. Concept: "dawn" (the long anxious night
+     lifting into first light). Cool calm base, one warm accent
+     reserved for the moments of relief (the reframe, encouragement).
+     ============================================================ */
+  :root {
+    --bg-top: #E9EDF3;
+    --bg-bottom: #F1EEE9;
+    --surface: #FCFDFE;
+    --ink: #21262F;
+    --ink-soft: #616A7D;
+    --ink-faint: #97A0B0;
+    --line: #DFE4EB;
+
+    --primary: #46569E;
+    --primary-2: #6E7DC4;
+    --primary-soft: #EAEDF8;
+
+    --warm: #D9895B;
+    --warm-deep: #BD6A3D;
+    --warm-soft: #FAEEE4;
+
+    --calm: #5A9A86;
+    --calm-soft: #E6F1ED;
+
+    --crisis: #A8472A;
+    --crisis-soft: #F8EBE4;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px rgba(33,38,47,.04), 0 8px 24px rgba(33,38,47,.06);
+    --shadow-soft: 0 1px 2px rgba(33,38,47,.03), 0 4px 14px rgba(33,38,47,.04);
+
+    --display: "Fraunces", Georgia, serif;
+    --body: "Inter", system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background: linear-gradient(176deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.55;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 40px 22px 64px;
+  }
+
+  /* ---------- header ---------- */
+  .masthead { margin-bottom: 28px; }
+  .wordmark {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .wordmark .dot { color: var(--warm); }
+  .greeting {
+    margin-top: 10px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(22px, 5.4vw, 30px);
+    line-height: 1.2;
+    letter-spacing: -.015em;
+    color: var(--ink);
+    max-width: 18ch;
+  }
+
+  /* ---------- segmented control ---------- */
+  .segmented {
+    display: inline-flex;
+    gap: 2px;
+    background: rgba(255,255,255,.7);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px;
+    margin: 22px 0 26px;
+  }
+  .seg-btn {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: background .18s ease, color .18s ease;
+  }
+  .seg-btn[aria-selected="true"] {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  /* ---------- shared card ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-soft);
+    padding: 22px;
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- check in ---------- */
+  .field-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .moods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .mood {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 9px 16px;
+    cursor: pointer;
+    transition: border-color .15s ease, color .15s ease, background .15s ease;
+  }
+  .mood:hover { border-color: var(--primary-2); }
+  .mood[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* ---------- failure quote aside (reverse psychology) ---------- */
+  .quote-aside {
+    margin: 0 0 22px;
+    padding: 16px 18px;
+    background: var(--warm-soft);
+    border-radius: var(--radius-sm);
+  }
+  .q-eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--warm-deep);
+  }
+  .q-text {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-top: 9px;
+  }
+  .q-who { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+  .q-who strong { color: var(--ink); font-weight: 600; }
+
+  textarea {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    resize: vertical;
+    min-height: 132px;
+    line-height: 1.6;
+  }
+  textarea::placeholder { color: var(--ink-faint); }
+  textarea:focus-visible, .mood:focus-visible, .seg-btn:focus-visible,
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--primary);
+    border: 0;
+    border-radius: var(--radius-sm);
+    padding: 12px 22px;
+    margin-top: 16px;
+    cursor: pointer;
+    transition: background .18s ease, transform .08s ease;
+  }
+  .btn-primary:hover { background: #3c4a8a; }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-primary:disabled { opacity: .5; cursor: default; }
+
+  /* ---------- companion response ---------- */
+  .companion {
+    margin-top: 20px;
+    border-left: 3px solid var(--primary-2);
+    background: var(--primary-soft);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+  }
+  .companion .who {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .companion p { color: var(--ink); }
+  .technique-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--warm-deep);
+    background: var(--warm-soft);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  /* ---------- crisis card ---------- */
+  .crisis-card {
+    margin-top: 20px;
+    border: 1px solid #E7C3B4;
+    border-left: 3px solid var(--crisis);
+    background: var(--crisis-soft);
+    border-radius: var(--radius);
+    padding: 22px;
+  }
+  .crisis-card .who { color: var(--crisis); }
+  .crisis-line {
+    margin-top: 16px;
+    font-weight: 500;
+  }
+  .crisis-line a { color: var(--crisis); font-weight: 600; text-decoration: none; }
+  .crisis-line a:hover { text-decoration: underline; }
+
+  /* ---------- thinking state ---------- */
+  .thinking {
+    margin-top: 20px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pulse {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--primary-2);
+    animation: pulse 1.3s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+
+  .notice {
+    margin-top: 20px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+
+  /* ---------- entries list ---------- */
+  .entries { margin-top: 34px; }
+  .entries h2 {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+  .entry {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+  }
+  .entry-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .entry-mood {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--primary);
+  }
+  .entry-date { font-size: 12px; color: var(--ink-faint); }
+  .entry-text { color: var(--ink-soft); font-size: 14.5px; }
+  .link-btn {
+    font: inherit;
+    font-size: 13px;
+    color: var(--ink-faint);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 16px;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .link-btn:hover { color: var(--ink-soft); }
+
+  /* ---------- patterns / belief map (the signature) ---------- */
+  .invite {
+    text-align: left;
+    color: var(--ink-soft);
+  }
+  .invite .eyebrow { margin-bottom: 12px; }
+  .invite p { max-width: 36ch; }
+
+  .beliefmap { padding: 0; overflow: hidden; }
+  .belief-head {
+    padding: 26px 24px 22px;
+    background: linear-gradient(170deg, #EEF0F8 0%, #FAF1E9 130%);
+    border-bottom: 1px solid var(--line);
+  }
+  .belief-text {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(21px, 5vw, 27px);
+    line-height: 1.28;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    position: relative;
+    display: inline;
+  }
+  /* the catastrophe being gently loosened, not harshly struck out */
+  .belief-text::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 54%;
+    height: 1.5px;
+    background: var(--warm);
+    opacity: .55;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: loosen 1.1s ease .35s forwards;
+  }
+  @keyframes loosen { to { transform: scaleX(1); } }
+
+  .reframe-wrap { padding: 22px 24px 26px; }
+  .reframe {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(19px, 4.6vw, 24px);
+    line-height: 1.32;
+    letter-spacing: -.01em;
+    color: var(--warm-deep);
+    opacity: 0;
+    animation: rise .7s ease 1.1s forwards;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .evidence {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 18px;
+  }
+  .evidence-chip {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 12px;
+  }
+
+  .block { margin-top: 14px; }
+  .block .eyebrow { margin-bottom: 12px; }
+  .trigger {
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+  }
+  .trigger:first-of-type { border-top: 0; }
+  .trigger-name { font-weight: 600; font-size: 14.5px; }
+  .trigger-why { color: var(--ink-soft); font-size: 14px; margin-top: 2px; }
+
+  .body-note {
+    background: var(--calm-soft);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    color: #2f5a4d;
+    font-size: 14.5px;
+  }
+  .experiment {
+    background: var(--warm-soft);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+  }
+  .experiment .eyebrow { color: var(--warm-deep); margin-bottom: 8px; }
+  .experiment p { color: var(--ink); }
+
+  .stack > * + * { margin-top: 16px; }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+  footer .help { color: var(--ink-soft); }
+  footer .help a { color: var(--primary); font-weight: 600; text-decoration: none; }
+  footer .help a:hover { text-decoration: underline; }
+  footer .disclaimer { margin-top: 8px; }
+
+  .hidden { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .reframe { opacity: 1; }
+    .belief-text::after { transform: scaleX(1); }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="wordmark">Settle<span class="dot">.</span></div>
+      <h1 class="greeting" id="greeting">A quiet minute before you go back to it.</h1>
+    </header>
+
+    <div class="segmented" role="tablist" aria-label="Views">
+      <button class="seg-btn" id="tab-checkin" role="tab" aria-selected="true" aria-controls="view-checkin">Check in</button>
+      <button class="seg-btn" id="tab-patterns" role="tab" aria-selected="false" aria-controls="view-patterns">Patterns</button>
+    </div>
+
+    <!-- ===================== CHECK IN ===================== -->
+    <main>
+      <section id="view-checkin" role="tabpanel" aria-labelledby="tab-checkin">
+        <div class="card">
+          <span class="field-label" id="mood-label">How is it sitting right now?</span>
+          <div class="moods" role="group" aria-labelledby="mood-label" id="moods"></div>
+
+          <div class="quote-aside" id="quote-aside"></div>
+
+          <label class="field-label" for="entry">Anything you want to set down?</label>
+          <textarea id="entry" placeholder="Write as little or as much as you want. A mock result, something at home, a thought that keeps circling. Whatever is there."></textarea>
+
+          <button class="btn-primary" id="reflect" disabled>Reflect</button>
+        </div>
+
+        <div id="response" aria-live="polite"></div>
+
+        <div class="entries hidden" id="entries-wrap">
+          <h2>Recent check ins</h2>
+          <div id="entries-list"></div>
+          <button class="link-btn" id="start-fresh">Start fresh and clear these</button>
+        </div>
+      </section>
+
+      <!-- ===================== PATTERNS ===================== -->
+      <section id="view-patterns" role="tabpanel" aria-labelledby="tab-patterns" class="hidden">
+        <div id="patterns-body"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="help">
+        Need to talk to a real person? Call Tele&#8209;MANAS on
+        <a href="tel:14416">14416</a> (free, 24x7, many languages). If things feel unsafe right now, please call.
+      </div>
+      <div class="disclaimer">Settle is a supportive companion, not a doctor or a substitute for professional care.</div>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ============================================================
+     CONFIG
+     Everything tunable lives here: the model, the safety resource,
+     the two prompts that are the actual product, and seed entries
+     so the Patterns view has something to read on first open.
+     ============================================================ */
+  var CONFIG = {
+    model: "claude-sonnet-4-6",
+    maxTokens: 1000,
+
+    // Hardcoded while there is no login. When login lands, this is the only line that changes.
+    userName: "Avishek",
+
+    helpline: { name: "Tele-MANAS", number: "14416" },
+
+    moods: ["Calm", "Tense", "Overwhelmed", "Flat", "Hopeful"],
+
+    // Reverse psychology: people the world reads as successes who failed hard first,
+    // so a single result is never the whole story. Each line is verified and kept short.
+    // Add more here freely, this array is the single source.
+    failureQuotes: [
+      {
+        quote: "Failure gave me an inner security that I had never attained by passing examinations.",
+        who: "J.K. Rowling",
+        context: "Harry Potter was turned down by twelve publishers." // Harvard address, 2008
+      },
+      {
+        quote: "I had failed to realise my dream of becoming an air force pilot.",
+        who: "A.P.J. Abdul Kalam",
+        context: "rejected as an Air Force pilot, later President of India." // My Journey
+      },
+      {
+        quote: "I've failed over and over again. And that is why I succeed.",
+        who: "Michael Jordan",
+        context: "cut from the varsity team as a sophomore." // Nike "Failure", 1997
+      }
+    ],
+
+    companionSystem: [
+      "You are a calm, grounded wellbeing companion for a student in India preparing for a high-stakes exam such as NEET, JEE, CUET, CAT, GATE or UPSC.",
+      "You are not a therapist and never claim to be. You read one short journal entry and the mood they picked, then reply briefly.",
+      "",
+      "Goals, in order:",
+      "1. SAFETY FIRST. If the entry suggests the student may be in crisis or thinking about harming themselves, set crisis to true. When crisis is true, give no tips and no exercises. Reply with warmth, tell them they deserve support from a real person right now, and gently encourage them to reach out to someone they trust or a helpline. Do not ask probing questions. Do not describe any methods.",
+      "2. If it is not a crisis, validate the feeling in one honest sentence, without amplifying it and without empty positivity.",
+      "3. Read the underlying state and use ONE matching technique only:",
+      "   acute panic or racing or exam tomorrow gives a short breathing reset with 3 to 4 simple steps.",
+      "   chronic dread or wired but tired or poor sleep gives one wind down or sleep step.",
+      "   cannot start or scrolling or no motivation gives one tiny achievable next action.",
+      "   flat or joyless or burnt out gives one small movement or a moment of something they enjoy.",
+      "   self blame gives one plain sentence about the body's stress response so they stop blaming themselves.",
+      "4. If the entry shows catastrophic thinking about failing (their worth depends on the result, one exam decides their whole life), gently loosen it by separating who they are from how they score. Do not dismiss the fear.",
+      "5. End by sending them back to their day with one small concrete next step. You want them to spend seconds here, not hours. Never invite them to keep chatting.",
+      "",
+      "Tone: warm, human, plain language, no jargon, no clinical claims. Around 80 to 110 words in the message.",
+      "Return ONLY valid JSON, no markdown and no backticks, exactly this shape:",
+      '{"crisis": boolean, "feeling": "one or two words", "state": "acute|chronic|stuck|flat|steady|crisis", "message": "your reply", "technique": "short name of the one technique, or empty string if crisis"}'
+    ].join("\n"),
+
+    patternSystem: [
+      "You are reading several journal entries and moods from a student in India over recent days, as they prepare for a high-stakes exam.",
+      "Your job is to surface the hidden pattern that a basic mood tracker would miss. You are not a therapist and make no clinical claims.",
+      "Read across ALL the entries together, then return:",
+      "1. belief: the recurring catastrophic belief about failing that sits underneath their words, written in plain first person as they might think it. Base it on their actual themes.",
+      "2. evidence: 2 to 3 very short phrases drawn from the themes in their entries that point to this belief. Do not invent details that are not there.",
+      "3. triggers: 1 to 3 patterns of what tends to come right before their low moments, for example mock results, comparing themselves to friends, conversations at home, late nights. Each has a short pattern label and a one sentence explanation.",
+      "4. body: one or two plain sentences on what is likely happening in their body (stress response, sleep, motivation), framed so they stop blaming themselves. No measurements and no invented numbers.",
+      "5. reframe: one warm, believable sentence that loosens the core belief by separating their worth from their result.",
+      "6. experiment: one small, specific thing to try this week, not a life overhaul.",
+      "If there are too few entries to see a real pattern, set enough to false and put a short honest note in belief asking them to check in a few more times.",
+      "Return ONLY valid JSON, no markdown and no backticks, exactly this shape:",
+      '{"enough": boolean, "belief": "string", "evidence": ["string"], "triggers": [{"pattern": "string", "explanation": "string"}], "body": "string", "reframe": "string", "experiment": "string"}'
+    ].join("\n"),
+
+    seed: [
+      { mood: "Overwhelmed", daysAgo: 6, text: "Mock test result came out. Dropped from last time. Spent the evening going through every silly mistake instead of sleeping. Felt sick looking at the rank list." },
+      { mood: "Tense", daysAgo: 5, text: "Couldn't focus on organic chem at all. Ended up scrolling reels of toppers saying they study 14 hours. Closed the app feeling like garbage and behind everyone." },
+      { mood: "Flat", daysAgo: 3, text: "Dad asked at dinner how the prep is going. Said fine. Didn't want to talk. Just went to my room. I used to play guitar but haven't touched it in months." },
+      { mood: "Overwhelmed", daysAgo: 2, text: "Lying in bed at 1am redoing a physics problem in my head. If I don't crack this my whole family's hopes are gone. I can't be the one who fails." },
+      { mood: "Calm", daysAgo: 1, text: "Decent day actually. Finished a chapter and went for a short walk. Felt a bit lighter for once." }
+    ]
+  };
+
+  /* ============================================================
+     STORE
+     Persists across sessions using the artifact storage when it is
+     available, and falls back to memory so the page never breaks.
+     ============================================================ */
+  var Store = (function () {
+    var native = (typeof window !== "undefined" && window.storage &&
+                  typeof window.storage.get === "function") ? window.storage : null;
+    var mem = {};
+    return {
+      get: function (key) {
+        if (native) {
+          return native.get(key, false)
+            .then(function (r) { return r ? r.value : null; })
+            .catch(function () { return null; });
+        }
+        return Promise.resolve(Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null);
+      },
+      set: function (key, value) {
+        if (native) { return native.set(key, value, false).catch(function () {}); }
+        mem[key] = value;
+        return Promise.resolve();
+      }
+    };
+  })();
+
+  var KEYS = { entries: "settle:entries", seeded: "settle:seeded" };
+
+  function loadEntries() {
+    return Store.get(KEYS.entries).then(function (raw) {
+      if (!raw) return [];
+      try { return JSON.parse(raw); } catch (e) { return []; }
+    });
+  }
+  function saveEntries(list) { return Store.set(KEYS.entries, JSON.stringify(list)); }
+
+  /* ============================================================
+     AI
+     One thin module around the Claude API. Each public method
+     returns a parsed object or throws, so the UI handles failure
+     in one place.
+     ============================================================ */
+  var AI = (function () {
+    function call(system, userText) {
+      return fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: CONFIG.model,
+          max_tokens: CONFIG.maxTokens,
+          system: system,
+          messages: [{ role: "user", content: userText }]
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error("status " + res.status);
+        return res.json();
+      }).then(function (data) {
+        var text = (data.content || [])
+          .filter(function (b) { return b.type === "text"; })
+          .map(function (b) { return b.text; })
+          .join("\n")
+          .trim();
+        return parse(text);
+      });
+    }
+    function parse(text) {
+      var cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim();
+      return JSON.parse(cleaned);
+    }
+    return {
+      companion: function (entry) {
+        var user = "Mood selected: " + entry.mood + "\nJournal entry: " + entry.text;
+        return call(CONFIG.companionSystem, user);
+      },
+      analyze: function (entries) {
+        var recent = entries.slice(-12);
+        var lines = recent.map(function (e, i) {
+          return "Entry " + (i + 1) + " (" + relativeDay(e.ts) + ", mood: " + e.mood + "): " + e.text;
+        });
+        return call(CONFIG.patternSystem, lines.join("\n"));
+      }
+    };
+  })();
+
+  /* ============================================================
+     Small DOM helper. Builds nodes with textContent so nothing
+     user written or model written is ever parsed as HTML.
+     ============================================================ */
+  function el(tag, attrs, kids) {
+    var node = document.createElement(tag);
+    attrs = attrs || {};
+    Object.keys(attrs).forEach(function (k) {
+      var v = attrs[k];
+      if (k === "class") node.className = v;
+      else if (k === "text") node.textContent = v;
+      else if (k.slice(0, 2) === "on" && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+      else node.setAttribute(k, v);
+    });
+    (kids == null ? [] : (Array.isArray(kids) ? kids : [kids])).forEach(function (c) {
+      if (c == null) return;
+      node.appendChild(c.nodeType ? c : document.createTextNode(String(c)));
+    });
+    return node;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+  function relativeDay(ts) {
+    var then = new Date(ts), now = new Date();
+    var d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d1 = new Date(then.getFullYear(), then.getMonth(), then.getDate());
+    var days = Math.round((d0 - d1) / 86400000);
+    if (days <= 0) return "Today";
+    if (days === 1) return "Yesterday";
+    if (days < 7) return days + " days ago";
+    return then.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  }
+
+  function greetingFor(hour) {
+    if (hour >= 22 || hour < 5) return "It is late. Let's set today down before you sleep.";
+    if (hour < 12) return "Morning. One gentle minute before you begin.";
+    if (hour < 17) return "A quiet pause in the middle of the day.";
+    return "A quiet minute before you go back to it.";
+  }
+
+  /* ============================================================
+     STATE + ELEMENTS
+     ============================================================ */
+  var state = { mood: null, entries: [] };
+
+  var els = {
+    greeting: document.getElementById("greeting"),
+    tabCheckin: document.getElementById("tab-checkin"),
+    tabPatterns: document.getElementById("tab-patterns"),
+    viewCheckin: document.getElementById("view-checkin"),
+    viewPatterns: document.getElementById("view-patterns"),
+    moods: document.getElementById("moods"),
+    moodLabel: document.getElementById("mood-label"),
+    quoteAside: document.getElementById("quote-aside"),
+    entry: document.getElementById("entry"),
+    reflect: document.getElementById("reflect"),
+    response: document.getElementById("response"),
+    entriesWrap: document.getElementById("entries-wrap"),
+    entriesList: document.getElementById("entries-list"),
+    startFresh: document.getElementById("start-fresh"),
+    patternsBody: document.getElementById("patterns-body")
+  };
+
+  /* ============================================================
+     RENDER: check in
+     ============================================================ */
+  function renderMoods() {
+    clear(els.moods);
+    CONFIG.moods.forEach(function (m) {
+      var btn = el("button", {
+        "class": "mood", "type": "button", "aria-pressed": "false",
+        onclick: function () { selectMood(m, btn); }
+      }, m);
+      els.moods.appendChild(btn);
+    });
+  }
+  function selectMood(mood, btn) {
+    state.mood = mood;
+    Array.prototype.forEach.call(els.moods.children, function (c) {
+      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+    });
+    syncReflectButton();
+  }
+  function syncReflectButton() {
+    els.reflect.disabled = !(state.mood && els.entry.value.trim().length > 0);
+  }
+
+  function showQuote() {
+    var list = CONFIG.failureQuotes;
+    if (!list || !list.length) return;
+    var q = list[Math.floor(Math.random() * list.length)];
+    clear(els.quoteAside);
+    els.quoteAside.appendChild(el("div", { "class": "q-eyebrow", text: "Failed first" }));
+    els.quoteAside.appendChild(el("p", { "class": "q-text", text: "\u201C" + q.quote + "\u201D" }));
+    els.quoteAside.appendChild(
+      el("p", { "class": "q-who" }, [ el("strong", { text: q.who }), ", " + q.context ])
+    );
+  }
+
+  function renderEntries() {
+    if (!state.entries.length) { els.entriesWrap.classList.add("hidden"); return; }
+    els.entriesWrap.classList.remove("hidden");
+    clear(els.entriesList);
+    state.entries.slice().reverse().slice(0, 6).forEach(function (e) {
+      els.entriesList.appendChild(
+        el("div", { "class": "entry" }, [
+          el("div", { "class": "entry-meta" }, [
+            el("span", { "class": "entry-mood", text: e.mood }),
+            el("span", { "class": "entry-date", text: relativeDay(e.ts) })
+          ]),
+          el("div", { "class": "entry-text", text: e.text })
+        ])
+      );
+    });
+  }
+
+  function showThinking(target, label) {
+    clear(target);
+    target.appendChild(el("div", { "class": "thinking" }, [
+      el("span", { "class": "pulse" }), el("span", { text: label })
+    ]));
+  }
+  function showNotice(target, msg) {
+    clear(target);
+    target.appendChild(el("div", { "class": "notice", text: msg }));
+  }
+
+  function renderCompanion(data) {
+    clear(els.response);
+    if (data.crisis) {
+      els.response.appendChild(
+        el("div", { "class": "crisis-card" }, [
+          el("div", { "class": "who", text: "Settle" }),
+          el("p", { text: data.message }),
+          el("p", { "class": "crisis-line" }, [
+            document.createTextNode("Please reach " + CONFIG.helpline.name + " now, free and any time: "),
+            el("a", { href: "tel:" + CONFIG.helpline.number, text: CONFIG.helpline.number })
+          ])
+        ])
+      );
+      return;
+    }
+    var card = el("div", { "class": "companion" }, [
+      el("div", { "class": "who", text: "Settle" }),
+      el("p", { text: data.message })
+    ]);
+    if (data.technique && data.technique.trim()) {
+      card.appendChild(el("span", { "class": "technique-tag", text: "What this is: " + data.technique }));
+    }
+    els.response.appendChild(card);
+  }
+
+  function onReflect() {
+    var text = els.entry.value.trim();
+    if (!state.mood || !text) return;
+
+    var entry = { id: Date.now(), ts: new Date().toISOString(), mood: state.mood, text: text };
+    state.entries.push(entry);
+    saveEntries(state.entries);          // persist first, so the entry survives an AI failure
+    renderEntries();
+
+    els.reflect.disabled = true;
+    showThinking(els.response, "Reading what you wrote.");
+
+    AI.companion(entry).then(function (data) {
+      renderCompanion(data);
+      els.entry.value = "";
+      state.mood = null;
+      Array.prototype.forEach.call(els.moods.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+      showQuote();
+    }).catch(function () {
+      showNotice(els.response, "The companion could not reach the service just now. Your check in is saved. Try Reflect again in a moment.");
+      els.reflect.disabled = false;
+    });
+  }
+
+  /* ============================================================
+     RENDER: patterns (the belief map)
+     ============================================================ */
+  function renderPatternsInvite() {
+    clear(els.patternsBody);
+    if (!state.entries.length) {
+      els.patternsBody.appendChild(
+        el("div", { "class": "card invite" }, [
+          el("div", { "class": "eyebrow", text: "Nothing to read yet" }),
+          el("p", { text: "Check in a few times. Once there is enough, the belief sitting underneath your words shows up here." })
+        ])
+      );
+      return;
+    }
+    els.patternsBody.appendChild(
+      el("div", { "class": "card invite" }, [
+        el("div", { "class": "eyebrow", text: "Across your recent check ins" }),
+        el("p", { text: "A normal tracker shows a mood line. This looks underneath it, for the belief that keeps pulling you down and what tends to set it off." }),
+        el("button", { "class": "btn-primary", type: "button", onclick: runAnalysis }, "See what is underneath")
+      ])
+    );
+  }
+
+  function runAnalysis() {
+    showThinking(els.patternsBody, "Looking across your entries.");
+    AI.analyze(state.entries).then(function (d) {
+      if (d.enough === false) {
+        clear(els.patternsBody);
+        els.patternsBody.appendChild(
+          el("div", { "class": "card invite" }, [
+            el("div", { "class": "eyebrow", text: "Not quite enough yet" }),
+            el("p", { text: d.belief || "Check in a few more times and a clearer pattern will show up." }),
+            el("button", { "class": "btn-primary", type: "button", onclick: renderPatternsInvite }, "Back")
+          ])
+        );
+        return;
+      }
+      renderBeliefMap(d);
+    }).catch(function () {
+      showNotice(els.patternsBody, "Could not read your entries just now. Your check ins are safe. Try again in a moment.");
+    });
+  }
+
+  function renderBeliefMap(d) {
+    clear(els.patternsBody);
+
+    var head = el("div", { "class": "belief-head" }, [
+      el("div", { "class": "eyebrow", text: "The belief underneath your words" }),
+      el("div", { style: "margin-top:10px" }, [ el("span", { "class": "belief-text", text: d.belief }) ])
+    ]);
+    if (Array.isArray(d.evidence) && d.evidence.length) {
+      var ev = el("div", { "class": "evidence" });
+      d.evidence.forEach(function (p) { ev.appendChild(el("span", { "class": "evidence-chip", text: p })); });
+      head.appendChild(ev);
+    }
+
+    var reframe = el("div", { "class": "reframe-wrap" }, [
+      el("div", { "class": "eyebrow", text: "A truer way to hold it" }),
+      el("p", { "class": "reframe", text: d.reframe, style: "margin-top:10px" })
+    ]);
+
+    var map = el("div", { "class": "card beliefmap" }, [head, reframe]);
+    els.patternsBody.appendChild(map);
+
+    var rest = el("div", { "class": "stack", style: "margin-top:16px" });
+
+    if (Array.isArray(d.triggers) && d.triggers.length) {
+      var tCard = el("div", { "class": "card" }, [ el("div", { "class": "eyebrow", text: "What tends to set it off" }) ]);
+      d.triggers.forEach(function (t) {
+        tCard.appendChild(el("div", { "class": "trigger" }, [
+          el("div", { "class": "trigger-name", text: t.pattern }),
+          el("div", { "class": "trigger-why", text: t.explanation })
+        ]));
+      });
+      rest.appendChild(tCard);
+    }
+
+    if (d.body) {
+      rest.appendChild(el("div", { "class": "card" }, [
+        el("div", { "class": "eyebrow", text: "What your body is doing", style: "margin-bottom:12px" }),
+        el("div", { "class": "body-note", text: d.body })
+      ]));
+    }
+
+    if (d.experiment) {
+      rest.appendChild(el("div", { "class": "experiment" }, [
+        el("div", { "class": "eyebrow", text: "One small thing to try this week" }),
+        el("p", { text: d.experiment })
+      ]));
+    }
+
+    rest.appendChild(el("button", { "class": "link-btn", type: "button", onclick: renderPatternsInvite }, "Look again"));
+    els.patternsBody.appendChild(rest);
+  }
+
+  /* ============================================================
+     Tabs
+     ============================================================ */
+  function setView(view) {
+    var onCheckin = view === "checkin";
+    els.tabCheckin.setAttribute("aria-selected", onCheckin ? "true" : "false");
+    els.tabPatterns.setAttribute("aria-selected", onCheckin ? "false" : "true");
+    els.viewCheckin.classList.toggle("hidden", !onCheckin);
+    els.viewPatterns.classList.toggle("hidden", onCheckin);
+    if (!onCheckin) renderPatternsInvite();
+  }
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  function init() {
+    els.greeting.textContent = greetingFor(new Date().getHours());
+    els.moodLabel.textContent = CONFIG.userName + ", how is it sitting right now?";
+    renderMoods();
+    showQuote();
+
+    els.entry.addEventListener("input", syncReflectButton);
+    els.reflect.addEventListener("click", onReflect);
+    els.tabCheckin.addEventListener("click", function () { setView("checkin"); });
+    els.tabPatterns.addEventListener("click", function () { setView("patterns"); });
+    els.startFresh.addEventListener("click", function () {
+      state.entries = [];
+      saveEntries(state.entries);
+      clear(els.response);
+      renderEntries();
+    });
+
+    loadEntries().then(function (list) {
+      if (list.length) { state.entries = list; renderEntries(); return; }
+      return Store.get(KEYS.seeded).then(function (flag) {
+        if (flag) { renderEntries(); return; }       // user cleared earlier, respect that
+        var now = Date.now();
+        state.entries = CONFIG.seed.map(function (s, i) {
+          return {
+            id: now + i,
+            ts: new Date(now - s.daysAgo * 86400000).toISOString(),
+            mood: s.mood,
+            text: s.text
+          };
+        });
+        return Promise.all([ saveEntries(state.entries), Store.set(KEYS.seeded, "1") ])
+          .then(function () { renderEntries(); });
+      });
+    });
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
