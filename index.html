@@ -239,7 +239,7 @@
 
     <section class="settings card hidden" id="settings" aria-label="Model connection">
       <div class="eyebrow">Model connection</div>
-      <p class="settings-note">In this app the model already works on its own. To run Settle outside this app (your laptop or a shared link), paste a Google Gemini API key. With a key set, Settle calls Gemini for live replies. The key is stored in this browser only and is visible to anyone who opens the file, so use a restricted, throwaway key. Note that a browser may block the Gemini call with a CORS error, in which case Settle uses offline replies until you put it behind a small proxy.</p>
+      <p class="settings-note">On Vercel, set an environment variable named GEMINI_API_KEY and Settle goes live through its /api/gemini function automatically, with no key needed here. The field below is only for setups without that function, and a browser key may be blocked by CORS. Inside this app, replies use the built in model. If nothing is reachable, Settle uses offline replies.</p>
       <label class="field-label" for="apikey">Google Gemini API key</label>
       <input id="apikey" class="text-input" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
       <div class="settings-actions">
@@ -543,9 +543,27 @@
     var apiKey = null;
 
     function call(system, messages) {
-      return apiKey ? callGemini(system, messages) : callAnthropic(system, messages);
+      // Vercel: /api/gemini answers (live, key in env). Else a client Gemini key if one is set.
+      // Else the in-app Anthropic path. If none work, the caller falls to offline.
+      return callProxy(system, messages)
+        .catch(function () { return apiKey ? callGemini(system, messages) : Promise.reject(); })
+        .catch(function () { return callAnthropic(system, messages); });
     }
     function ok(res) { if (!res.ok) throw new Error("status " + res.status); return res.json(); }
+
+    // Vercel serverless proxy at /api/gemini. Same origin, so no CORS, and the key stays server-side.
+    function callProxy(system, messages) {
+      return fetch("/api/gemini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ system: system, messages: messages, model: CONFIG.geminiModel })
+      }).then(ok).then(function (data) {
+        var c = data && data.candidates && data.candidates[0];
+        var parts = c && c.content && c.content.parts;
+        if (!parts) throw new Error("no content");
+        return parse(parts.map(function (p) { return p.text || ""; }).join("").trim());
+      });
+    }
 
     // No key: the in-app path. The platform signs this request when running inside the app.
     function callAnthropic(system, messages) {
@@ -1004,8 +1022,8 @@
      ============================================================ */
   function updateKeyStatus() {
     els.settingsStatus.textContent = AI.hasKey()
-      ? "A Gemini key is saved. Live replies will use Gemini (" + CONFIG.geminiModel + ")."
-      : "No key saved. In this app replies use the built in model. Outside it, Settle uses offline replies until you add a Gemini key.";
+      ? "A browser Gemini key is saved (used only when the /api/gemini proxy is absent)."
+      : "On Vercel, set GEMINI_API_KEY for live Gemini. Inside this app, the built in model is used.";
   }
   function setView(view) {
     var onCheckin = view === "checkin";
