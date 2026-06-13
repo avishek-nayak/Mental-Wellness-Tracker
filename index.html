@@ -11,7 +11,7 @@
   /* ============================================================
      Design tokens. Concept: "dawn" (the long anxious night
      lifting into first light). Cool calm base, one warm accent
-     reserved for the moments of relief (the reframe, encouragement).
+     reserved for moments of relief (the reframe, encouragement).
      ============================================================ */
   :root {
     --bg-top: #E9EDF3;
@@ -38,7 +38,6 @@
 
     --radius: 16px;
     --radius-sm: 10px;
-    --shadow: 0 1px 2px rgba(33,38,47,.04), 0 8px 24px rgba(33,38,47,.06);
     --shadow-soft: 0 1px 2px rgba(33,38,47,.03), 0 4px 14px rgba(33,38,47,.04);
 
     --display: "Fraunces", Georgia, serif;
@@ -46,7 +45,6 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { -webkit-text-size-adjust: 100%; }
 
   body {
@@ -60,384 +58,159 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .page {
-    max-width: 620px;
-    margin: 0 auto;
-    padding: 40px 22px 64px;
-  }
+  .page { max-width: 780px; margin: 0 auto; padding: 40px 22px 64px; }
 
   /* ---------- header ---------- */
   .masthead { margin-bottom: 28px; }
-  .wordmark {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 26px;
-    letter-spacing: -.01em;
-    color: var(--ink);
-  }
+  .masthead-row { display: flex; align-items: center; justify-content: space-between; }
+  .wordmark { font-family: var(--display); font-weight: 500; font-size: 26px; letter-spacing: -.01em; color: var(--ink); }
   .wordmark .dot { color: var(--warm); }
+  .gear { background: none; border: 0; cursor: pointer; color: var(--ink-faint); padding: 6px; border-radius: 8px; line-height: 0; transition: color .15s ease; }
+  .gear:hover { color: var(--ink-soft); }
   .greeting {
-    margin-top: 10px;
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(22px, 5.4vw, 30px);
-    line-height: 1.2;
-    letter-spacing: -.015em;
-    color: var(--ink);
-    max-width: 18ch;
+    margin-top: 12px; font-family: var(--display); font-weight: 400;
+    font-size: clamp(22px, 5.4vw, 30px); line-height: 1.2; letter-spacing: -.015em;
+    color: var(--ink); max-width: 18ch;
   }
+
+  /* ---------- settings ---------- */
+  .settings { margin-bottom: 24px; max-width: 600px; }
+  .settings-note { font-size: 13.5px; color: var(--ink-soft); margin: 10px 0 16px; line-height: 1.55; }
+  .text-input { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 11px 14px; }
+  .settings-actions { display: flex; align-items: center; gap: 18px; margin-top: 14px; }
+  .settings-actions .btn-primary { margin-top: 0; }
+  .settings-status { margin-top: 14px; font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
 
   /* ---------- segmented control ---------- */
-  .segmented {
-    display: inline-flex;
-    gap: 2px;
-    background: rgba(255,255,255,.7);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 4px;
-    margin: 22px 0 26px;
-  }
-  .seg-btn {
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 0;
-    border-radius: 999px;
-    padding: 8px 18px;
-    cursor: pointer;
-    transition: background .18s ease, color .18s ease;
-  }
-  .seg-btn[aria-selected="true"] {
-    background: var(--ink);
-    color: #fff;
-  }
+  .segmented { display: inline-flex; gap: 2px; background: rgba(255,255,255,.7); border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin: 0 0 26px; }
+  .seg-btn { font: inherit; font-size: 14px; font-weight: 500; color: var(--ink-soft); background: transparent; border: 0; border-radius: 999px; padding: 8px 18px; cursor: pointer; transition: background .18s ease, color .18s ease; }
+  .seg-btn[aria-selected="true"] { background: var(--ink); color: #fff; }
 
   /* ---------- shared card ---------- */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-soft);
-    padding: 22px;
-  }
-  .eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-soft); padding: 22px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-faint); }
 
   /* ---------- check in ---------- */
-  .field-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    margin-bottom: 12px;
-  }
-  .moods {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 22px;
-  }
-  .mood {
-    font: inherit;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--ink-soft);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 9px 16px;
-    cursor: pointer;
-    transition: border-color .15s ease, color .15s ease, background .15s ease;
-  }
+  .field-label { display: block; font-size: 14px; font-weight: 500; color: var(--ink-soft); margin-bottom: 12px; }
+  .moods { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .mood { font: inherit; font-size: 14px; font-weight: 500; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; transition: border-color .15s ease, color .15s ease, background .15s ease; }
   .mood:hover { border-color: var(--primary-2); }
-  .mood[aria-pressed="true"] {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #fff;
-  }
+  .mood[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
 
   /* ---------- failure quote aside (reverse psychology) ---------- */
-  .quote-aside {
-    margin: 0 0 22px;
-    padding: 16px 18px;
-    background: var(--warm-soft);
-    border-radius: var(--radius-sm);
-  }
-  .q-eyebrow {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: var(--warm-deep);
-  }
-  .q-text {
-    font-family: var(--display);
-    font-style: italic;
-    font-size: 17px;
-    line-height: 1.45;
-    color: var(--ink);
-    margin-top: 9px;
-  }
+  .quote-aside { margin: 0 0 22px; padding: 16px 18px; background: var(--warm-soft); border-radius: var(--radius-sm); }
+  .q-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--warm-deep); }
+  .q-text { font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.45; color: var(--ink); margin-top: 9px; }
   .q-who { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
   .q-who strong { color: var(--ink); font-weight: 600; }
 
-  textarea {
-    width: 100%;
-    font: inherit;
-    color: var(--ink);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    resize: vertical;
-    min-height: 132px;
-    line-height: 1.6;
-  }
+  textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; resize: vertical; min-height: 110px; line-height: 1.6; }
   textarea::placeholder { color: var(--ink-faint); }
-  textarea:focus-visible, .mood:focus-visible, .seg-btn:focus-visible,
-  button:focus-visible, a:focus-visible {
-    outline: 2px solid var(--primary);
-    outline-offset: 2px;
-  }
+  textarea:focus-visible, input:focus-visible, .mood:focus-visible, .seg-btn:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
-  .btn-primary {
-    font: inherit;
-    font-size: 15px;
-    font-weight: 600;
-    color: #fff;
-    background: var(--primary);
-    border: 0;
-    border-radius: var(--radius-sm);
-    padding: 12px 22px;
-    margin-top: 16px;
-    cursor: pointer;
-    transition: background .18s ease, transform .08s ease;
-  }
+  .btn-primary { font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: var(--primary); border: 0; border-radius: var(--radius-sm); padding: 12px 22px; margin-top: 16px; cursor: pointer; transition: background .18s ease, transform .08s ease; }
   .btn-primary:hover { background: #3c4a8a; }
   .btn-primary:active { transform: translateY(1px); }
   .btn-primary:disabled { opacity: .5; cursor: default; }
 
-  /* ---------- companion response ---------- */
-  .companion {
-    margin-top: 20px;
-    border-left: 3px solid var(--primary-2);
-    background: var(--primary-soft);
-    border-radius: var(--radius);
-    padding: 20px 22px;
-  }
-  .companion .who {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--primary);
-    margin-bottom: 8px;
-  }
-  .companion p { color: var(--ink); }
-  .technique-tag {
-    display: inline-block;
-    margin-top: 14px;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--warm-deep);
-    background: var(--warm-soft);
-    border-radius: 999px;
-    padding: 5px 12px;
-  }
+  /* ---------- conversation thread ---------- */
+  .thread { margin: 20px 0 4px; display: flex; flex-direction: column; gap: 14px; }
+  .msg { max-width: 88%; padding: 14px 16px; border-radius: 16px; font-size: 15px; line-height: 1.55; }
+  .msg.user { align-self: flex-end; background: #fff; border: 1px solid var(--line); color: var(--ink); border-bottom-right-radius: 5px; }
+  .msg.bot { align-self: flex-start; background: var(--primary-soft); border-left: 3px solid var(--primary-2); color: var(--ink); border-bottom-left-radius: 5px; }
+  .msg.crisis { background: var(--crisis-soft); border: 1px solid #E7C3B4; border-left: 3px solid var(--crisis); }
+  .msg .thinking { margin: 0; }
+  .msg .technique-tag { margin-top: 12px; }
+  .msg .offline-pill { margin-top: 12px; }
+  .msg .crisis-line { margin-top: 14px; font-weight: 500; }
+  .msg .crisis-line a { color: var(--crisis); font-weight: 600; text-decoration: none; }
+  .msg .crisis-line a:hover { text-decoration: underline; }
 
-  /* ---------- crisis card ---------- */
-  .crisis-card {
-    margin-top: 20px;
-    border: 1px solid #E7C3B4;
-    border-left: 3px solid var(--crisis);
-    background: var(--crisis-soft);
-    border-radius: var(--radius);
-    padding: 22px;
-  }
-  .crisis-card .who { color: var(--crisis); }
-  .crisis-line {
-    margin-top: 16px;
-    font-weight: 500;
-  }
-  .crisis-line a { color: var(--crisis); font-weight: 600; text-decoration: none; }
-  .crisis-line a:hover { text-decoration: underline; }
+  .technique-tag { display: inline-block; font-size: 12.5px; font-weight: 500; color: var(--warm-deep); background: var(--warm-soft); border-radius: 999px; padding: 5px 12px; }
+  .offline-pill { display: block; width: fit-content; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 
-  /* ---------- thinking state ---------- */
-  .thinking {
-    margin-top: 20px;
-    color: var(--ink-soft);
-    font-size: 14.5px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .pulse {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: var(--primary-2);
-    animation: pulse 1.3s ease-in-out infinite;
-  }
+  .options { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
+  .option-chip { font: inherit; font-size: 13.5px; font-weight: 500; color: var(--primary); background: #fff; border: 1px solid var(--primary-2); border-radius: 999px; padding: 8px 14px; cursor: pointer; transition: background .15s ease, color .15s ease; }
+  .option-chip:hover { background: var(--primary); color: #fff; }
+
+  .restart { display: block; margin-top: 14px; }
+
+  /* ---------- guided breathing ---------- */
+  .exercise-btn { display: block; margin-top: 14px; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--primary); background: #fff; border: 1px solid var(--primary-2); border-radius: 999px; padding: 8px 16px; cursor: pointer; transition: background .15s ease, color .15s ease; }
+  .exercise-btn:hover { background: var(--primary); color: #fff; }
+  .overlay { position: fixed; inset: 0; background: rgba(20,24,34,.55); display: flex; align-items: center; justify-content: center; padding: 22px; z-index: 50; }
+  .breath-card { background: var(--surface); border-radius: 22px; padding: 32px 26px 26px; max-width: 380px; width: 100%; text-align: center; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .breath-close { position: absolute; top: 12px; right: 12px; background: none; border: 0; font-size: 24px; line-height: 1; color: var(--ink-faint); cursor: pointer; padding: 6px; border-radius: 8px; }
+  .breath-close:hover { color: var(--ink-soft); }
+  .breath-stage { height: 200px; display: flex; align-items: center; justify-content: center; margin: 4px 0 16px; }
+  .breath-circle { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 50% 38%, var(--primary-2), var(--primary)); transform: scale(.55); transition: transform 4s ease-in-out; box-shadow: 0 10px 34px rgba(70,86,158,.35); }
+  .breath-phase { font-family: var(--display); font-size: 22px; letter-spacing: -.01em; color: var(--ink); margin-bottom: 6px; }
+  .breath-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 18px; line-height: 1.5; }
+  .breath-card .btn-primary { margin-top: 4px; }
+  .breath-card .link-btn { margin-top: 14px; }
+  @media (prefers-reduced-motion: reduce) { .breath-circle { transition: none; } }
+
+  /* ---------- thinking / notice ---------- */
+  .thinking { color: var(--ink-soft); font-size: 14.5px; display: flex; align-items: center; gap: 10px; }
+  .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--primary-2); animation: pulse 1.3s ease-in-out infinite; }
   @keyframes pulse { 0%,100% { opacity: .3; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+  .notice { margin-top: 20px; color: var(--ink-soft); font-size: 14.5px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px; }
 
-  .notice {
-    margin-top: 20px;
-    color: var(--ink-soft);
-    font-size: 14.5px;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-  }
+  /* ---------- check in layout ---------- */
+  .checkin-layout { display: flex; gap: 22px; align-items: flex-start; }
+  .history { flex: 0 0 196px; }
+  .chat-col { flex: 1 1 auto; min-width: 0; }
+  .chat-col .quote-aside { margin: 16px 0 0; }
 
-  /* ---------- entries list ---------- */
-  .entries { margin-top: 34px; }
-  .entries h2 {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .05em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 14px;
-  }
-  .entry {
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
-  }
-  .entry-meta {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 6px;
-  }
-  .entry-mood {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--primary);
-  }
+  /* ---------- history rail ---------- */
+  .history h2 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 12px; }
+  .history-scroll { max-height: 460px; overflow-y: auto; padding-right: 4px; }
+  .entry { padding: 12px 0; border-top: 1px solid var(--line); }
+  .entry:first-child { border-top: 0; }
+  .entry-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .entry-mood { font-size: 12px; font-weight: 600; color: var(--primary); }
   .entry-date { font-size: 12px; color: var(--ink-faint); }
-  .entry-text { color: var(--ink-soft); font-size: 14.5px; }
-  .link-btn {
-    font: inherit;
-    font-size: 13px;
-    color: var(--ink-faint);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    padding: 0;
-    margin-top: 16px;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
+  .entry-text { color: var(--ink-soft); font-size: 14px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .link-btn { font: inherit; font-size: 13px; color: var(--ink-faint); background: none; border: 0; cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
   .link-btn:hover { color: var(--ink-soft); }
+  .history .link-btn { margin-top: 14px; }
+
+  @media (max-width: 680px) {
+    .checkin-layout { flex-direction: column; }
+    .chat-col { order: 1; width: 100%; }
+    .history { order: 2; flex: 1 1 auto; width: 100%; }
+    .history-scroll { max-height: 220px; }
+  }
 
   /* ---------- patterns / belief map (the signature) ---------- */
-  .invite {
-    text-align: left;
-    color: var(--ink-soft);
-  }
+  #view-patterns { max-width: 600px; }
+  .invite { color: var(--ink-soft); }
   .invite .eyebrow { margin-bottom: 12px; }
   .invite p { max-width: 36ch; }
 
   .beliefmap { padding: 0; overflow: hidden; }
-  .belief-head {
-    padding: 26px 24px 22px;
-    background: linear-gradient(170deg, #EEF0F8 0%, #FAF1E9 130%);
-    border-bottom: 1px solid var(--line);
-  }
-  .belief-text {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(21px, 5vw, 27px);
-    line-height: 1.28;
-    letter-spacing: -.01em;
-    color: var(--ink);
-    position: relative;
-    display: inline;
-  }
-  /* the catastrophe being gently loosened, not harshly struck out */
-  .belief-text::after {
-    content: "";
-    position: absolute;
-    left: 0; right: 0; top: 54%;
-    height: 1.5px;
-    background: var(--warm);
-    opacity: .55;
-    transform: scaleX(0);
-    transform-origin: left;
-    animation: loosen 1.1s ease .35s forwards;
-  }
+  .belief-head { padding: 26px 24px 22px; background: linear-gradient(170deg, #EEF0F8 0%, #FAF1E9 130%); border-bottom: 1px solid var(--line); }
+  .belief-text { font-family: var(--display); font-weight: 400; font-size: clamp(21px, 5vw, 27px); line-height: 1.28; letter-spacing: -.01em; color: var(--ink); position: relative; display: inline; }
+  .belief-text::after { content: ""; position: absolute; left: 0; right: 0; top: 54%; height: 1.5px; background: var(--warm); opacity: .55; transform: scaleX(0); transform-origin: left; animation: loosen 1.1s ease .35s forwards; }
   @keyframes loosen { to { transform: scaleX(1); } }
-
   .reframe-wrap { padding: 22px 24px 26px; }
-  .reframe {
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: clamp(19px, 4.6vw, 24px);
-    line-height: 1.32;
-    letter-spacing: -.01em;
-    color: var(--warm-deep);
-    opacity: 0;
-    animation: rise .7s ease 1.1s forwards;
-  }
+  .reframe { font-family: var(--display); font-weight: 500; font-size: clamp(19px, 4.6vw, 24px); line-height: 1.32; letter-spacing: -.01em; color: var(--warm-deep); opacity: 0; animation: rise .7s ease 1.1s forwards; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-  .evidence {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-top: 18px;
-  }
-  .evidence-chip {
-    font-size: 12.5px;
-    color: var(--ink-soft);
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 5px 12px;
-  }
-
-  .block { margin-top: 14px; }
-  .block .eyebrow { margin-bottom: 12px; }
-  .trigger {
-    padding: 12px 0;
-    border-top: 1px solid var(--line);
-  }
+  .evidence { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .evidence-chip { font-size: 12.5px; color: var(--ink-soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .trigger { padding: 12px 0; border-top: 1px solid var(--line); }
   .trigger:first-of-type { border-top: 0; }
   .trigger-name { font-weight: 600; font-size: 14.5px; }
   .trigger-why { color: var(--ink-soft); font-size: 14px; margin-top: 2px; }
-
-  .body-note {
-    background: var(--calm-soft);
-    border-radius: var(--radius-sm);
-    padding: 16px 18px;
-    color: #2f5a4d;
-    font-size: 14.5px;
-  }
-  .experiment {
-    background: var(--warm-soft);
-    border-radius: var(--radius-sm);
-    padding: 16px 18px;
-  }
+  .body-note { background: var(--calm-soft); border-radius: var(--radius-sm); padding: 16px 18px; color: #2f5a4d; font-size: 14.5px; }
+  .experiment { background: var(--warm-soft); border-radius: var(--radius-sm); padding: 16px 18px; }
   .experiment .eyebrow { color: var(--warm-deep); margin-bottom: 8px; }
   .experiment p { color: var(--ink); }
-
   .stack > * + * { margin-top: 16px; }
+  .stack .link-btn { margin-top: 4px; }
 
   /* ---------- footer ---------- */
-  footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-size: 13px;
-    color: var(--ink-faint);
-    line-height: 1.6;
-  }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-faint); line-height: 1.6; }
   footer .help { color: var(--ink-soft); }
   footer .help a { color: var(--primary); font-weight: 600; text-decoration: none; }
   footer .help a:hover { text-decoration: underline; }
@@ -455,36 +228,59 @@
 <body>
   <div class="page">
     <header class="masthead">
-      <div class="wordmark">Settle<span class="dot">.</span></div>
+      <div class="masthead-row">
+        <div class="wordmark">Settle<span class="dot">.</span></div>
+        <button class="gear" id="gear" type="button" aria-label="Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
       <h1 class="greeting" id="greeting">A quiet minute before you go back to it.</h1>
     </header>
+
+    <section class="settings card hidden" id="settings" aria-label="Model connection">
+      <div class="eyebrow">Model connection</div>
+      <p class="settings-note">In this app the model already works on its own. To run Settle outside this app (your laptop or a shared link), paste a Google Gemini API key. With a key set, Settle calls Gemini for live replies. The key is stored in this browser only and is visible to anyone who opens the file, so use a restricted, throwaway key. Note that a browser may block the Gemini call with a CORS error, in which case Settle uses offline replies until you put it behind a small proxy.</p>
+      <label class="field-label" for="apikey">Google Gemini API key</label>
+      <input id="apikey" class="text-input" type="password" placeholder="AIza..." autocomplete="off" spellcheck="false" />
+      <div class="settings-actions">
+        <button class="btn-primary" id="save-key" type="button">Save key</button>
+        <button class="link-btn" id="clear-key" type="button">Clear key</button>
+      </div>
+      <div class="settings-status" id="settings-status"></div>
+    </section>
 
     <div class="segmented" role="tablist" aria-label="Views">
       <button class="seg-btn" id="tab-checkin" role="tab" aria-selected="true" aria-controls="view-checkin">Check in</button>
       <button class="seg-btn" id="tab-patterns" role="tab" aria-selected="false" aria-controls="view-patterns">Patterns</button>
     </div>
 
-    <!-- ===================== CHECK IN ===================== -->
     <main>
+      <!-- ===================== CHECK IN (conversation) ===================== -->
       <section id="view-checkin" role="tabpanel" aria-labelledby="tab-checkin">
-        <div class="card">
-          <span class="field-label" id="mood-label">How is it sitting right now?</span>
-          <div class="moods" role="group" aria-labelledby="mood-label" id="moods"></div>
+        <div class="checkin-layout">
+          <aside class="history hidden" id="entries-wrap" aria-label="Recent check ins">
+            <h2>Recent</h2>
+            <div class="history-scroll" id="entries-list"></div>
+            <button class="link-btn" id="start-fresh">Clear history</button>
+          </aside>
 
-          <div class="quote-aside" id="quote-aside"></div>
+          <div class="chat-col">
+            <div class="card">
+              <div id="starter">
+                <span class="field-label" id="mood-label">How is it sitting right now?</span>
+                <div class="moods" role="group" aria-labelledby="mood-label" id="moods"></div>
+              </div>
 
-          <label class="field-label" for="entry">Anything you want to set down?</label>
-          <textarea id="entry" placeholder="Write as little or as much as you want. A mock result, something at home, a thought that keeps circling. Whatever is there."></textarea>
+              <div class="thread hidden" id="thread" aria-live="polite"></div>
 
-          <button class="btn-primary" id="reflect" disabled>Reflect</button>
-        </div>
+              <label class="field-label" for="entry" id="composer-label">Anything you want to set down?</label>
+              <textarea id="entry" placeholder="Write as little or as much as you want. A mock result, something at home, a thought that keeps circling. Whatever is there."></textarea>
+              <button class="btn-primary" id="reflect" disabled>Reflect</button>
+              <button class="link-btn restart hidden" id="restart" type="button">Start a new check in</button>
+            </div>
 
-        <div id="response" aria-live="polite"></div>
-
-        <div class="entries hidden" id="entries-wrap">
-          <h2>Recent check ins</h2>
-          <div id="entries-list"></div>
-          <button class="link-btn" id="start-fresh">Start fresh and clear these</button>
+            <div class="quote-aside" id="quote-aside"></div>
+          </div>
         </div>
       </section>
 
@@ -501,20 +297,33 @@
       </div>
       <div class="disclaimer">Settle is a supportive companion, not a doctor or a substitute for professional care.</div>
     </footer>
+
+    <div class="overlay hidden" id="breath-overlay" role="dialog" aria-modal="true" aria-label="Guided breathing">
+      <div class="breath-card">
+        <button class="breath-close" id="breath-close" type="button" aria-label="Close">&#215;</button>
+        <div class="breath-stage"><div class="breath-circle" id="breath-circle"></div></div>
+        <div class="breath-phase" id="breath-phase">A minute of breathing</div>
+        <div class="breath-sub" id="breath-sub">In for four, hold for four, out for six. Follow the circle.</div>
+        <button class="btn-primary" id="breath-start" type="button">Begin</button>
+        <button class="link-btn hidden" id="breath-stop" type="button">I'm done</button>
+      </div>
+    </div>
   </div>
 
 <script>
 (function () {
   "use strict";
 
+  var API_URL = "https://api.anthropic.com/v1/messages";
+  var GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models/";
+  var ORIGINAL_PLACEHOLDER = "Write as little or as much as you want. A mock result, something at home, a thought that keeps circling. Whatever is there.";
+
   /* ============================================================
      CONFIG
-     Everything tunable lives here: the model, the safety resource,
-     the two prompts that are the actual product, and seed entries
-     so the Patterns view has something to read on first open.
      ============================================================ */
   var CONFIG = {
     model: "claude-sonnet-4-6",
+    geminiModel: "gemini-3.5-flash", // used for live calls when a Gemini key is set; confirm the current name in AI Studio
     maxTokens: 1000,
 
     // Hardcoded while there is no login. When login lands, this is the only line that changes.
@@ -524,46 +333,28 @@
 
     moods: ["Calm", "Tense", "Overwhelmed", "Flat", "Hopeful"],
 
-    // Reverse psychology: people the world reads as successes who failed hard first,
-    // so a single result is never the whole story. Each line is verified and kept short.
-    // Add more here freely, this array is the single source.
+    // Reverse psychology: people the world reads as successes who failed hard first.
+    // Each line is verified and kept short. Add more here freely, this is the single source.
     failureQuotes: [
-      {
-        quote: "Failure gave me an inner security that I had never attained by passing examinations.",
-        who: "J.K. Rowling",
-        context: "Harry Potter was turned down by twelve publishers." // Harvard address, 2008
-      },
-      {
-        quote: "I had failed to realise my dream of becoming an air force pilot.",
-        who: "A.P.J. Abdul Kalam",
-        context: "rejected as an Air Force pilot, later President of India." // My Journey
-      },
-      {
-        quote: "I've failed over and over again. And that is why I succeed.",
-        who: "Michael Jordan",
-        context: "cut from the varsity team as a sophomore." // Nike "Failure", 1997
-      }
+      { quote: "Failure gave me an inner security that I had never attained by passing examinations.", who: "J.K. Rowling", context: "Harry Potter was turned down by twelve publishers." },
+      { quote: "I had failed to realise my dream of becoming an air force pilot.", who: "A.P.J. Abdul Kalam", context: "rejected as an Air Force pilot, later President of India." },
+      { quote: "I've failed over and over again. And that is why I succeed.", who: "Michael Jordan", context: "cut from the varsity team as a sophomore." }
     ],
 
     companionSystem: [
       "You are a calm, grounded wellbeing companion for a student in India preparing for a high-stakes exam such as NEET, JEE, CUET, CAT, GATE or UPSC.",
-      "You are not a therapist and never claim to be. You read one short journal entry and the mood they picked, then reply briefly.",
+      "You are not a therapist and never claim to be. You are having a short, ongoing conversation with the student. The first message includes the mood they picked.",
       "",
-      "Goals, in order:",
-      "1. SAFETY FIRST. If the entry suggests the student may be in crisis or thinking about harming themselves, set crisis to true. When crisis is true, give no tips and no exercises. Reply with warmth, tell them they deserve support from a real person right now, and gently encourage them to reach out to someone they trust or a helpline. Do not ask probing questions. Do not describe any methods.",
-      "2. If it is not a crisis, validate the feeling in one honest sentence, without amplifying it and without empty positivity.",
-      "3. Read the underlying state and use ONE matching technique only:",
-      "   acute panic or racing or exam tomorrow gives a short breathing reset with 3 to 4 simple steps.",
-      "   chronic dread or wired but tired or poor sleep gives one wind down or sleep step.",
-      "   cannot start or scrolling or no motivation gives one tiny achievable next action.",
-      "   flat or joyless or burnt out gives one small movement or a moment of something they enjoy.",
-      "   self blame gives one plain sentence about the body's stress response so they stop blaming themselves.",
-      "4. If the entry shows catastrophic thinking about failing (their worth depends on the result, one exam decides their whole life), gently loosen it by separating who they are from how they score. Do not dismiss the fear.",
-      "5. End by sending them back to their day with one small concrete next step. You want them to spend seconds here, not hours. Never invite them to keep chatting.",
+      "On every reply, in this order of priority:",
+      "1. SAFETY FIRST. If a message suggests crisis or thoughts of self harm, set crisis to true, give no tips or exercises, reply with warmth, tell them they deserve support from a real person right now, and gently encourage reaching out to someone they trust or a helpline. Do not ask probing questions. Do not describe any methods.",
+      "2. UNCLEAR OR GIBBERISH. If the message is random characters, empty of real meaning, or you genuinely cannot tell what they mean or feel, set clarify to true. Do not guess or invent a feeling. Say gently that you did not quite catch that, ask if they are feeling tense or stressed, and put a short list of plain feeling words in options for them to tap, for example Anxious, Overwhelmed, Cannot focus, Exhausted, Low, Numb, Just venting. Keep the message to one or two sentences.",
+      "3. OTHERWISE reply like a companion in a real conversation. Briefly reflect what they said in your own words. Where it helps, offer ONE small thing: a short breathing reset for panic, a wind down for chronic tiredness, one tiny step when they are stuck, a small lift when they are flat, or a gentle reframe if they are catastrophizing about failing, by separating who they are from how they score. You do not need a technique every turn. Sometimes a short, warm question is the right reply.",
+      "4. Keep replies short and human, roughly 40 to 90 words, plain language, no jargon, no clinical claims, no empty positivity.",
+      "5. You are a companion, not an engagement loop. When things feel resolved or the student seems settled, gently point them back to their day rather than pulling them to keep talking.",
       "",
-      "Tone: warm, human, plain language, no jargon, no clinical claims. Around 80 to 110 words in the message.",
+      "When a breathing reset is the right technique (the panic or acute case), also set exercise to \"breathing\" so the app can offer a guided breathing session. In every other case set exercise to an empty string.",
       "Return ONLY valid JSON, no markdown and no backticks, exactly this shape:",
-      '{"crisis": boolean, "feeling": "one or two words", "state": "acute|chronic|stuck|flat|steady|crisis", "message": "your reply", "technique": "short name of the one technique, or empty string if crisis"}'
+      '{"crisis": boolean, "clarify": boolean, "message": "your reply", "technique": "short name of one technique or empty string", "exercise": "breathing or empty string", "options": ["feeling words, only when clarify is true, otherwise an empty array"]}'
     ].join("\n"),
 
     patternSystem: [
@@ -591,32 +382,24 @@
   };
 
   /* ============================================================
-     STORE
-     Persists across sessions using the artifact storage when it is
-     available, and falls back to memory so the page never breaks.
+     STORE  (artifact storage when present, memory otherwise)
      ============================================================ */
   var Store = (function () {
-    var native = (typeof window !== "undefined" && window.storage &&
-                  typeof window.storage.get === "function") ? window.storage : null;
+    var native = (typeof window !== "undefined" && window.storage && typeof window.storage.get === "function") ? window.storage : null;
     var mem = {};
     return {
       get: function (key) {
-        if (native) {
-          return native.get(key, false)
-            .then(function (r) { return r ? r.value : null; })
-            .catch(function () { return null; });
-        }
+        if (native) { return native.get(key, false).then(function (r) { return r ? r.value : null; }).catch(function () { return null; }); }
         return Promise.resolve(Object.prototype.hasOwnProperty.call(mem, key) ? mem[key] : null);
       },
       set: function (key, value) {
         if (native) { return native.set(key, value, false).catch(function () {}); }
-        mem[key] = value;
-        return Promise.resolve();
+        mem[key] = value; return Promise.resolve();
       }
     };
   })();
 
-  var KEYS = { entries: "settle:entries", seeded: "settle:seeded" };
+  var KEYS = { entries: "settle:entries", seeded: "settle:seeded", apiKey: "settle:apikey" };
 
   function loadEntries() {
     return Store.get(KEYS.entries).then(function (raw) {
@@ -627,56 +410,210 @@
   function saveEntries(list) { return Store.set(KEYS.entries, JSON.stringify(list)); }
 
   /* ============================================================
-     AI
-     One thin module around the Claude API. Each public method
-     returns a parsed object or throws, so the UI handles failure
-     in one place.
+     FALLBACK
+     Deterministic, offline engine. Runs only when the live model
+     cannot be reached, so a demo never dead-ends. It mirrors the
+     prompt logic: safety first, then unclear input, then a state
+     matched to one technique. The UI tags anything it produces.
+     ============================================================ */
+  var Fallback = (function () {
+    var CRISIS = ["kill myself", "end my life", "want to die", "don't want to live", "dont want to live", "no reason to live", "better off without me", "suicide", "hurt myself", "harm myself"];
+    var CRISIS_MSG = "What you are carrying sounds really heavy, and you should not have to hold it alone right now. You deserve support from a real person tonight. Please reach out to someone you trust, or talk to a trained counsellor who is there for exactly this.";
+    var CLARIFY_MSG = "I did not quite catch that. Are you feeling tense, or is it something else? Tap what fits, or tell me in your own words.";
+    var FEELINGS = ["Anxious", "Overwhelmed", "Can't focus", "Exhausted", "Low", "Numb", "Just venting"];
+
+    var MESSAGES = {
+      acute: { message: "That wound up, racing feeling is real, and it does pass. Try this once: breathe in for four counts, hold for four, out slowly for six, four times over. A longer out breath tells your body it is safe. Then close this and do the very next small thing. You do not have to feel calm to begin.", technique: "breathing reset" },
+      chronic: { message: "It sounds like the tiredness has been stacking up, and that quietly drains everything else. The most useful move tonight is not more revision, it is a real wind down: screens off, dim the lights, the same sleep time as last night. A rested brain remembers more than an exhausted one. Set the books down. They will be there tomorrow, and so will you.", technique: "wind down for sleep" },
+      stuck: { message: "Not being able to start is rarely laziness. Usually the task just feels too big, so shrink it. Pick one tiny piece, ten minutes or one set of questions, and do only that. Momentum shows up after you begin, not before. Put the phone in another room and start the small thing now. That is enough for right now.", technique: "one small start" },
+      flat: { message: "Feeling flat and far away is what burnout looks like, not weakness. Nothing needs fixing this minute. Do one small thing that is only for you, a short walk, a song, ten minutes of something you used to enjoy. You are a person before you are a candidate. Let today be a little lighter, and come back to the work after.", technique: "one small lift" },
+      steady: { message: "Good to hear it is sitting okay right now. Notice what made today a bit lighter, because that is worth repeating. Nothing to fix here. Go enjoy the rest of your day, and check back in whenever you need to.", technique: "notice what worked" }
+    };
+
+    function classify(mood, text) {
+      var t = " " + text.toLowerCase() + " ";
+      function has(arr) { return arr.some(function (w) { return t.indexOf(w) !== -1; }); }
+      if (has(["panic", "racing", "anxious", "overwhelmed", "can't breathe", "cant breathe", "shaking", "exam tomorrow", "test tomorrow", "freaking out", "heart is"])) return "acute";
+      if (has(["can't sleep", "cant sleep", "not sleeping", "still awake", "exhausted", "burnt out", "burned out", "drained", "no energy", "so tired"])) return "chronic";
+      if (has(["can't start", "cant start", "can't focus", "cant focus", "cannot focus", "procrastinat", "scrolling", "reels", "distract", "no motivation", "keep avoiding", "wasting time"])) return "stuck";
+      if (has(["feel flat", "numb", "empty", "pointless", "no point", "don't care", "dont care", "hollow", "nothing matters", " low "])) return "flat";
+      if (mood === "Overwhelmed" || mood === "Tense") return "acute";
+      if (mood === "Flat") return "flat";
+      return "steady";
+    }
+
+    function isCrisis(text) {
+      var t = text.toLowerCase();
+      return CRISIS.some(function (w) { return t.indexOf(w) !== -1; });
+    }
+
+    function looksLikeGibberish(text) {
+      var t = text.trim();
+      if (t.length < 2) return true;
+      var words = t.split(/\s+/);
+      var realWords = words.filter(function (w) { return /^[a-zA-Z']{2,}$/.test(w) && /[aeiou]/i.test(w); });
+      if (realWords.length === 0) return true;
+      var letters = (t.match(/[a-zA-Z\s]/g) || []).length;
+      if (letters / t.length < 0.5) return true;
+      return false;
+    }
+
+    function chat(messages) {
+      var last = messages[messages.length - 1];
+      var raw = (last && last.content) ? last.content : "";
+      var moodMatch = raw.match(/^Mood I picked:\s*(\w+)/i);
+      var mood = moodMatch ? moodMatch[1] : "";
+      var text = raw.replace(/^Mood I picked:[^\n]*\n+/i, "").trim();
+
+      if (isCrisis(text)) return { crisis: true, clarify: false, message: CRISIS_MSG, technique: "", exercise: "", options: [] };
+      if (looksLikeGibberish(text)) return { crisis: false, clarify: true, message: CLARIFY_MSG, technique: "", exercise: "", options: FEELINGS.slice() };
+      var stateName = classify(mood, text);
+      var m = MESSAGES[stateName] || MESSAGES.steady;
+      return { crisis: false, clarify: false, message: m.message, technique: m.technique, exercise: stateName === "acute" ? "breathing" : "", options: [] };
+    }
+
+    var TRIGGERS = {
+      results: ["mock", "result", "rank", "score", "percentile", "marks", "cutoff"],
+      comparison: ["everyone", "others", "topper", "behind", "compare", "comparison", "batchmate", "friends are"],
+      home: ["dad", "mom", "father", "mother", "family", "parents", "home", "dinner", "relatives"],
+      nights: ["1am", "2am", "3am", "midnight", "late night", "still awake", "at night", "can't sleep", "cant sleep"]
+    };
+    var BELIEF = {
+      results: "If my rank is not high enough, then I have failed as a person, not just on a test.",
+      comparison: "Everyone else is ahead of me, and that must mean I am not good enough.",
+      home: "If I do not succeed, I will have let my whole family down, and that feels unbearable.",
+      nights: "If I ever stop and rest, I am falling behind, so I am not allowed to switch off.",
+      general: "One result will decide my whole worth and my entire future."
+    };
+    var REFRAME = {
+      results: "A rank measures one exam on one day. It does not measure who you are or what you can become.",
+      comparison: "You are weighing other people's highlights against your full, honest picture. That is not a fair race.",
+      home: "The people who matter want you well, not just ranked. Your worth to them was never a score.",
+      nights: "Rest is part of the work, not time stolen from it. A tired brain learns less, not more.",
+      general: "You are a whole person before and after any result. One day cannot hold all of who you are."
+    };
+    var TRIGGER_TEXT = {
+      results: { pattern: "After mock results", explanation: "Your lower check ins tend to land right after a test result or rank comes out." },
+      comparison: { pattern: "Comparing to others", explanation: "Dips often follow seeing how friends or toppers are doing." },
+      home: { pattern: "Around conversations at home", explanation: "Some low moments follow talking about prep with family." },
+      nights: { pattern: "Late at night", explanation: "Harder entries often come late, when the mind keeps replaying the day." }
+    };
+    var EVIDENCE = { results: "entries around results", comparison: "comparing to others", home: "prep talk at home", nights: "late night entries" };
+    var EXPERIMENT = {
+      results: "After your next mock, wait one hour before checking the rank, and write one thing you did well first.",
+      comparison: "For one week, mute the study comparison chats and notice whether the pressure eases.",
+      home: "Tell one person at home how the pressure actually feels, in one honest sentence.",
+      nights: "Pick a fixed lights out time for three nights and protect it like an exam slot.",
+      general: "Choose one small thing this week that is just for you, and keep it."
+    };
+
+    function analyze(entries) {
+      if (entries.length < 3) {
+        return { enough: false, belief: "Check in a few more times. Once there are a handful of entries, the pattern underneath will be clearer." };
+      }
+      var counts = { results: 0, comparison: 0, home: 0, nights: 0 };
+      entries.forEach(function (e) {
+        var t = e.text.toLowerCase();
+        Object.keys(TRIGGERS).forEach(function (k) {
+          if (TRIGGERS[k].some(function (w) { return t.indexOf(w) !== -1; })) counts[k]++;
+        });
+      });
+      var fired = Object.keys(counts).filter(function (k) { return counts[k] > 0; });
+      var dominant = "general", best = 0;
+      Object.keys(counts).forEach(function (k) { if (counts[k] > best) { best = counts[k]; dominant = k; } });
+      var triggers = fired.slice(0, 3).map(function (k) { return TRIGGER_TEXT[k]; });
+      return {
+        enough: true,
+        belief: BELIEF[dominant] || BELIEF.general,
+        evidence: fired.slice(0, 3).map(function (k) { return EVIDENCE[k]; }),
+        triggers: triggers.length ? triggers : [TRIGGER_TEXT.results],
+        body: "Long stretches of stress keep your body on alert, which disturbs sleep and makes focus harder. That is your nervous system doing its job, not a flaw in you.",
+        reframe: REFRAME[dominant] || REFRAME.general,
+        experiment: EXPERIMENT[dominant] || EXPERIMENT.general
+      };
+    }
+
+    return { chat: chat, analyze: analyze };
+  })();
+
+  /* ============================================================
+     AI  (multi-turn chat + pattern analysis, both fall back)
      ============================================================ */
   var AI = (function () {
-    function call(system, userText) {
-      return fetch("https://api.anthropic.com/v1/messages", {
+    var apiKey = null;
+
+    function call(system, messages) {
+      return apiKey ? callGemini(system, messages) : callAnthropic(system, messages);
+    }
+    function ok(res) { if (!res.ok) throw new Error("status " + res.status); return res.json(); }
+
+    // No key: the in-app path. The platform signs this request when running inside the app.
+    function callAnthropic(system, messages) {
+      return fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          model: CONFIG.model,
-          max_tokens: CONFIG.maxTokens,
-          system: system,
-          messages: [{ role: "user", content: userText }]
-        })
-      }).then(function (res) {
-        if (!res.ok) throw new Error("status " + res.status);
-        return res.json();
-      }).then(function (data) {
-        var text = (data.content || [])
-          .filter(function (b) { return b.type === "text"; })
-          .map(function (b) { return b.text; })
-          .join("\n")
-          .trim();
+        body: JSON.stringify({ model: CONFIG.model, max_tokens: CONFIG.maxTokens, system: system, messages: messages })
+      }).then(ok).then(function (data) {
+        var text = (data.content || []).filter(function (b) { return b.type === "text"; }).map(function (b) { return b.text; }).join("\n").trim();
         return parse(text);
       });
     }
-    function parse(text) {
-      var cleaned = text.replace(/```json/gi, "").replace(/```/g, "").trim();
-      return JSON.parse(cleaned);
+
+    // Key set: live use. Calls Google Gemini directly with the user's key.
+    // Note: a browser may block this with a CORS error, in which case the caller falls back to offline.
+    function callGemini(system, messages) {
+      var body = {
+        systemInstruction: { parts: [{ text: system }] },
+        contents: messages.map(function (m) {
+          return { role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] };
+        }),
+        generationConfig: { temperature: 0.7, maxOutputTokens: CONFIG.maxTokens, responseMimeType: "application/json" }
+      };
+      return fetch(GEMINI_BASE + CONFIG.geminiModel + ":generateContent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify(body)
+      }).then(ok).then(function (data) {
+        var c = data && data.candidates && data.candidates[0];
+        var parts = c && c.content && c.content.parts;
+        if (!parts) throw new Error("no content");
+        return parse(parts.map(function (p) { return p.text || ""; }).join("").trim());
+      });
     }
+    function parse(text) { return JSON.parse(text.replace(/```json/gi, "").replace(/```/g, "").trim()); }
+    function normalizeTurn(d) {
+      return {
+        crisis: !!d.crisis,
+        clarify: !!d.clarify,
+        message: d.message || "",
+        technique: d.technique || "",
+        exercise: d.exercise === "breathing" ? "breathing" : "",
+        options: Array.isArray(d.options) ? d.options : []
+      };
+    }
+
     return {
-      companion: function (entry) {
-        var user = "Mood selected: " + entry.mood + "\nJournal entry: " + entry.text;
-        return call(CONFIG.companionSystem, user);
+      setKey: function (k) { apiKey = (k && k.trim()) ? k.trim() : null; },
+      hasKey: function () { return !!apiKey; },
+      chat: function (messages) {
+        return call(CONFIG.companionSystem, messages)
+          .then(function (d) { return { data: normalizeTurn(d), offline: false }; })
+          .catch(function () { return { data: Fallback.chat(messages), offline: true }; });
       },
       analyze: function (entries) {
-        var recent = entries.slice(-12);
-        var lines = recent.map(function (e, i) {
+        var lines = entries.slice(-12).map(function (e, i) {
           return "Entry " + (i + 1) + " (" + relativeDay(e.ts) + ", mood: " + e.mood + "): " + e.text;
         });
-        return call(CONFIG.patternSystem, lines.join("\n"));
+        return call(CONFIG.patternSystem, [{ role: "user", content: lines.join("\n") }])
+          .then(function (d) { return { data: d, offline: false }; })
+          .catch(function () { return { data: Fallback.analyze(entries), offline: true }; });
       }
     };
   })();
 
   /* ============================================================
-     Small DOM helper. Builds nodes with textContent so nothing
-     user written or model written is ever parsed as HTML.
+     DOM helper: builds nodes with textContent so nothing user
+     written or model written is ever parsed as HTML.
      ============================================================ */
   function el(tag, attrs, kids) {
     var node = document.createElement(tag);
@@ -717,50 +654,62 @@
   /* ============================================================
      STATE + ELEMENTS
      ============================================================ */
-  var state = { mood: null, entries: [] };
+  var state = { mood: null, entries: [], conversation: [] };
 
   var els = {
     greeting: document.getElementById("greeting"),
+    gear: document.getElementById("gear"),
+    settings: document.getElementById("settings"),
+    apikey: document.getElementById("apikey"),
+    saveKey: document.getElementById("save-key"),
+    clearKey: document.getElementById("clear-key"),
+    settingsStatus: document.getElementById("settings-status"),
     tabCheckin: document.getElementById("tab-checkin"),
     tabPatterns: document.getElementById("tab-patterns"),
     viewCheckin: document.getElementById("view-checkin"),
     viewPatterns: document.getElementById("view-patterns"),
+    starter: document.getElementById("starter"),
     moods: document.getElementById("moods"),
     moodLabel: document.getElementById("mood-label"),
     quoteAside: document.getElementById("quote-aside"),
+    thread: document.getElementById("thread"),
+    composerLabel: document.getElementById("composer-label"),
     entry: document.getElementById("entry"),
     reflect: document.getElementById("reflect"),
-    response: document.getElementById("response"),
+    restart: document.getElementById("restart"),
     entriesWrap: document.getElementById("entries-wrap"),
     entriesList: document.getElementById("entries-list"),
     startFresh: document.getElementById("start-fresh"),
-    patternsBody: document.getElementById("patterns-body")
+    patternsBody: document.getElementById("patterns-body"),
+    breathOverlay: document.getElementById("breath-overlay"),
+    breathCircle: document.getElementById("breath-circle"),
+    breathPhase: document.getElementById("breath-phase"),
+    breathSub: document.getElementById("breath-sub"),
+    breathStart: document.getElementById("breath-start"),
+    breathStop: document.getElementById("breath-stop"),
+    breathClose: document.getElementById("breath-close")
   };
 
   /* ============================================================
-     RENDER: check in
+     RENDER: starter (mood + quote)
      ============================================================ */
   function renderMoods() {
     clear(els.moods);
     CONFIG.moods.forEach(function (m) {
-      var btn = el("button", {
-        "class": "mood", "type": "button", "aria-pressed": "false",
-        onclick: function () { selectMood(m, btn); }
-      }, m);
+      var btn = el("button", { "class": "mood", "type": "button", "aria-pressed": "false", onclick: function () { selectMood(m, btn); } }, m);
       els.moods.appendChild(btn);
     });
   }
   function selectMood(mood, btn) {
     state.mood = mood;
-    Array.prototype.forEach.call(els.moods.children, function (c) {
-      c.setAttribute("aria-pressed", c === btn ? "true" : "false");
-    });
-    syncReflectButton();
+    Array.prototype.forEach.call(els.moods.children, function (c) { c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
+    syncComposer();
   }
-  function syncReflectButton() {
-    els.reflect.disabled = !(state.mood && els.entry.value.trim().length > 0);
+  function syncComposer() {
+    var hasText = els.entry.value.trim().length > 0;
+    var firstTurn = state.conversation.length === 0;
+    els.reflect.disabled = firstTurn ? !(state.mood && hasText) : !hasText;
   }
-
   function showQuote() {
     var list = CONFIG.failureQuotes;
     if (!list || !list.length) return;
@@ -768,9 +717,7 @@
     clear(els.quoteAside);
     els.quoteAside.appendChild(el("div", { "class": "q-eyebrow", text: "Failed first" }));
     els.quoteAside.appendChild(el("p", { "class": "q-text", text: "\u201C" + q.quote + "\u201D" }));
-    els.quoteAside.appendChild(
-      el("p", { "class": "q-who" }, [ el("strong", { text: q.who }), ", " + q.context ])
-    );
+    els.quoteAside.appendChild(el("p", { "class": "q-who" }, [el("strong", { text: q.who }), ", " + q.context]));
   }
 
   function renderEntries() {
@@ -778,176 +725,288 @@
     els.entriesWrap.classList.remove("hidden");
     clear(els.entriesList);
     state.entries.slice().reverse().slice(0, 6).forEach(function (e) {
-      els.entriesList.appendChild(
-        el("div", { "class": "entry" }, [
-          el("div", { "class": "entry-meta" }, [
-            el("span", { "class": "entry-mood", text: e.mood }),
-            el("span", { "class": "entry-date", text: relativeDay(e.ts) })
-          ]),
-          el("div", { "class": "entry-text", text: e.text })
-        ])
-      );
+      els.entriesList.appendChild(el("div", { "class": "entry" }, [
+        el("div", { "class": "entry-meta" }, [el("span", { "class": "entry-mood", text: e.mood }), el("span", { "class": "entry-date", text: relativeDay(e.ts) })]),
+        el("div", { "class": "entry-text", text: e.text })
+      ]));
     });
   }
 
-  function showThinking(target, label) {
-    clear(target);
-    target.appendChild(el("div", { "class": "thinking" }, [
-      el("span", { "class": "pulse" }), el("span", { text: label })
-    ]));
+  /* ============================================================
+     CONVERSATION
+     ============================================================ */
+  function enterConversationMode() {
+    els.starter.classList.add("hidden");
+    els.thread.classList.remove("hidden");
+    els.composerLabel.classList.add("hidden");
+    els.entry.placeholder = "Type your reply, or tap a word above.";
+    els.reflect.textContent = "Send";
+    els.restart.classList.remove("hidden");
   }
-  function showNotice(target, msg) {
-    clear(target);
-    target.appendChild(el("div", { "class": "notice", text: msg }));
+  function restartConversation() {
+    state.conversation = [];
+    state.mood = null;
+    clear(els.thread);
+    els.thread.classList.add("hidden");
+    els.starter.classList.remove("hidden");
+    els.composerLabel.classList.remove("hidden");
+    els.entry.value = "";
+    els.entry.placeholder = ORIGINAL_PLACEHOLDER;
+    els.reflect.textContent = "Reflect";
+    els.restart.classList.add("hidden");
+    Array.prototype.forEach.call(els.moods.children, function (c) { c.setAttribute("aria-pressed", "false"); });
+    showQuote();
+    syncComposer();
   }
 
-  function renderCompanion(data) {
-    clear(els.response);
+  function addUserBubble(text) {
+    var b = el("div", { "class": "msg user", text: text });
+    els.thread.appendChild(b);
+    b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  function addThinkingBubble() {
+    var b = el("div", { "class": "msg bot" }, [el("span", { "class": "thinking" }, [el("span", { "class": "pulse" }), el("span", { text: "Reading what you wrote." })])]);
+    els.thread.appendChild(b);
+    b.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return b;
+  }
+  function addBotTurn(data, offline) {
     if (data.crisis) {
-      els.response.appendChild(
-        el("div", { "class": "crisis-card" }, [
-          el("div", { "class": "who", text: "Settle" }),
-          el("p", { text: data.message }),
-          el("p", { "class": "crisis-line" }, [
-            document.createTextNode("Please reach " + CONFIG.helpline.name + " now, free and any time: "),
-            el("a", { href: "tel:" + CONFIG.helpline.number, text: CONFIG.helpline.number })
-          ])
-        ])
-      );
+      els.thread.appendChild(el("div", { "class": "msg bot crisis" }, [
+        el("p", { text: data.message }),
+        el("p", { "class": "crisis-line" }, ["Please reach " + CONFIG.helpline.name + " now, free and any time: ", el("a", { href: "tel:" + CONFIG.helpline.number, text: CONFIG.helpline.number })])
+      ]));
       return;
     }
-    var card = el("div", { "class": "companion" }, [
-      el("div", { "class": "who", text: "Settle" }),
-      el("p", { text: data.message })
-    ]);
-    if (data.technique && data.technique.trim()) {
-      card.appendChild(el("span", { "class": "technique-tag", text: "What this is: " + data.technique }));
+    var bubble = el("div", { "class": "msg bot" }, [el("p", { text: data.message })]);
+    if (data.technique && data.technique.trim()) bubble.appendChild(el("span", { "class": "technique-tag", text: "What this is: " + data.technique }));
+    if (data.exercise === "breathing") bubble.appendChild(el("button", { "class": "exercise-btn", type: "button", onclick: openBreathing }, "Start the breathing exercise"));
+    if (offline) bubble.appendChild(el("span", { "class": "offline-pill", text: "Offline reflection" }));
+    els.thread.appendChild(bubble);
+
+    if (data.clarify && data.options.length) {
+      var row = el("div", { "class": "options" });
+      data.options.forEach(function (opt) {
+        row.appendChild(el("button", { "class": "option-chip", type: "button", onclick: function () { row.remove(); sendMessage(opt, false); } }, opt));
+      });
+      els.thread.appendChild(row);
     }
-    els.response.appendChild(card);
+    bubble.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  function onReflect() {
+  function onSend() {
     var text = els.entry.value.trim();
-    if (!state.mood || !text) return;
+    if (!text) return;
+    var firstTurn = state.conversation.length === 0;
+    if (firstTurn && !state.mood) return;
+    sendMessage(text, firstTurn);
+  }
 
-    var entry = { id: Date.now(), ts: new Date().toISOString(), mood: state.mood, text: text };
-    state.entries.push(entry);
-    saveEntries(state.entries);          // persist first, so the entry survives an AI failure
-    renderEntries();
+  function sendMessage(text, firstTurn) {
+    // clear any lingering quick-reply chips
+    Array.prototype.slice.call(els.thread.querySelectorAll(".options")).forEach(function (o) { o.parentNode.removeChild(o); });
 
+    if (firstTurn) {
+      enterConversationMode();
+      var entry = { id: Date.now(), ts: new Date().toISOString(), mood: state.mood, text: text };
+      state.entries.push(entry);
+      saveEntries(state.entries);
+      renderEntries();
+      state.conversation.push({ role: "user", content: "Mood I picked: " + state.mood + "\n\n" + text });
+    } else {
+      state.conversation.push({ role: "user", content: text });
+    }
+
+    addUserBubble(text);
+    els.entry.value = "";
     els.reflect.disabled = true;
-    showThinking(els.response, "Reading what you wrote.");
 
-    AI.companion(entry).then(function (data) {
-      renderCompanion(data);
-      els.entry.value = "";
-      state.mood = null;
-      Array.prototype.forEach.call(els.moods.children, function (c) { c.setAttribute("aria-pressed", "false"); });
-      showQuote();
+    var thinking = addThinkingBubble();
+    AI.chat(state.conversation).then(function (res) {
+      thinking.parentNode.removeChild(thinking);
+      addBotTurn(res.data, res.offline);
+      state.conversation.push({ role: "assistant", content: res.data.message });
+      syncComposer();
     }).catch(function () {
-      showNotice(els.response, "The companion could not reach the service just now. Your check in is saved. Try Reflect again in a moment.");
-      els.reflect.disabled = false;
+      thinking.parentNode.removeChild(thinking);
+      addBotTurn({ crisis: false, clarify: false, message: "Something went wrong reaching the companion. Your check in is saved. Try sending again.", technique: "", options: [] }, false);
+      syncComposer();
     });
   }
 
   /* ============================================================
      RENDER: patterns (the belief map)
      ============================================================ */
+  function showThinking(target, label) { clear(target); target.appendChild(el("div", { "class": "thinking", style: "margin-top:20px" }, [el("span", { "class": "pulse" }), el("span", { text: label })])); }
+  function showNotice(target, msg) { clear(target); target.appendChild(el("div", { "class": "notice", text: msg })); }
+
   function renderPatternsInvite() {
     clear(els.patternsBody);
     if (!state.entries.length) {
-      els.patternsBody.appendChild(
-        el("div", { "class": "card invite" }, [
-          el("div", { "class": "eyebrow", text: "Nothing to read yet" }),
-          el("p", { text: "Check in a few times. Once there is enough, the belief sitting underneath your words shows up here." })
-        ])
-      );
+      els.patternsBody.appendChild(el("div", { "class": "card invite" }, [
+        el("div", { "class": "eyebrow", text: "Nothing to read yet" }),
+        el("p", { text: "Check in a few times. Once there is enough, the belief sitting underneath your words shows up here." })
+      ]));
       return;
     }
-    els.patternsBody.appendChild(
-      el("div", { "class": "card invite" }, [
-        el("div", { "class": "eyebrow", text: "Across your recent check ins" }),
-        el("p", { text: "A normal tracker shows a mood line. This looks underneath it, for the belief that keeps pulling you down and what tends to set it off." }),
-        el("button", { "class": "btn-primary", type: "button", onclick: runAnalysis }, "See what is underneath")
-      ])
-    );
+    els.patternsBody.appendChild(el("div", { "class": "card invite" }, [
+      el("div", { "class": "eyebrow", text: "Across your recent check ins" }),
+      el("p", { text: "A normal tracker shows a mood line. This looks underneath it, for the belief that keeps pulling you down and what tends to set it off." }),
+      el("button", { "class": "btn-primary", type: "button", onclick: runAnalysis }, "See what is underneath")
+    ]));
   }
 
   function runAnalysis() {
     showThinking(els.patternsBody, "Looking across your entries.");
-    AI.analyze(state.entries).then(function (d) {
+    AI.analyze(state.entries).then(function (res) {
+      var d = res.data;
       if (d.enough === false) {
         clear(els.patternsBody);
-        els.patternsBody.appendChild(
-          el("div", { "class": "card invite" }, [
-            el("div", { "class": "eyebrow", text: "Not quite enough yet" }),
-            el("p", { text: d.belief || "Check in a few more times and a clearer pattern will show up." }),
-            el("button", { "class": "btn-primary", type: "button", onclick: renderPatternsInvite }, "Back")
-          ])
-        );
+        els.patternsBody.appendChild(el("div", { "class": "card invite" }, [
+          el("div", { "class": "eyebrow", text: "Not quite enough yet" }),
+          el("p", { text: d.belief || "Check in a few more times and a clearer pattern will show up." }),
+          el("button", { "class": "btn-primary", type: "button", onclick: renderPatternsInvite }, "Back")
+        ]));
         return;
       }
-      renderBeliefMap(d);
+      renderBeliefMap(d, res.offline);
     }).catch(function () {
       showNotice(els.patternsBody, "Could not read your entries just now. Your check ins are safe. Try again in a moment.");
     });
   }
 
-  function renderBeliefMap(d) {
+  function renderBeliefMap(d, offline) {
     clear(els.patternsBody);
-
     var head = el("div", { "class": "belief-head" }, [
       el("div", { "class": "eyebrow", text: "The belief underneath your words" }),
-      el("div", { style: "margin-top:10px" }, [ el("span", { "class": "belief-text", text: d.belief }) ])
+      el("div", { style: "margin-top:10px" }, [el("span", { "class": "belief-text", text: d.belief })])
     ]);
     if (Array.isArray(d.evidence) && d.evidence.length) {
       var ev = el("div", { "class": "evidence" });
       d.evidence.forEach(function (p) { ev.appendChild(el("span", { "class": "evidence-chip", text: p })); });
       head.appendChild(ev);
     }
-
     var reframe = el("div", { "class": "reframe-wrap" }, [
       el("div", { "class": "eyebrow", text: "A truer way to hold it" }),
       el("p", { "class": "reframe", text: d.reframe, style: "margin-top:10px" })
     ]);
-
-    var map = el("div", { "class": "card beliefmap" }, [head, reframe]);
-    els.patternsBody.appendChild(map);
+    els.patternsBody.appendChild(el("div", { "class": "card beliefmap" }, [head, reframe]));
 
     var rest = el("div", { "class": "stack", style: "margin-top:16px" });
-
     if (Array.isArray(d.triggers) && d.triggers.length) {
-      var tCard = el("div", { "class": "card" }, [ el("div", { "class": "eyebrow", text: "What tends to set it off" }) ]);
+      var tCard = el("div", { "class": "card" }, [el("div", { "class": "eyebrow", text: "What tends to set it off" })]);
       d.triggers.forEach(function (t) {
-        tCard.appendChild(el("div", { "class": "trigger" }, [
-          el("div", { "class": "trigger-name", text: t.pattern }),
-          el("div", { "class": "trigger-why", text: t.explanation })
-        ]));
+        tCard.appendChild(el("div", { "class": "trigger" }, [el("div", { "class": "trigger-name", text: t.pattern }), el("div", { "class": "trigger-why", text: t.explanation })]));
       });
       rest.appendChild(tCard);
     }
-
-    if (d.body) {
-      rest.appendChild(el("div", { "class": "card" }, [
-        el("div", { "class": "eyebrow", text: "What your body is doing", style: "margin-bottom:12px" }),
-        el("div", { "class": "body-note", text: d.body })
-      ]));
-    }
-
-    if (d.experiment) {
-      rest.appendChild(el("div", { "class": "experiment" }, [
-        el("div", { "class": "eyebrow", text: "One small thing to try this week" }),
-        el("p", { text: d.experiment })
-      ]));
-    }
-
+    if (d.body) rest.appendChild(el("div", { "class": "card" }, [el("div", { "class": "eyebrow", text: "What your body is doing", style: "margin-bottom:12px" }), el("div", { "class": "body-note", text: d.body })]));
+    if (d.experiment) rest.appendChild(el("div", { "class": "experiment" }, [el("div", { "class": "eyebrow", text: "One small thing to try this week" }), el("p", { text: d.experiment })]));
+    if (offline) rest.appendChild(el("span", { "class": "offline-pill", text: "Offline reflection" }));
     rest.appendChild(el("button", { "class": "link-btn", type: "button", onclick: renderPatternsInvite }, "Look again"));
     els.patternsBody.appendChild(rest);
   }
 
   /* ============================================================
-     Tabs
+     GUIDED BREATHING  (visual pacing + haptic pulse). Vibration is
+     a progressive enhancement: it works on Android and is silently
+     absent on iOS, so the visual always carries the exercise.
      ============================================================ */
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var lastFocused = null;
+  var breath = { running: false, done: false, timer: null };
+  var CYCLES = 4;
+  var PHASES = [
+    { label: "Breathe in", dur: 4000, scale: 1, vibe: [90] },
+    { label: "Hold", dur: 4000, scale: 1, vibe: [40] },
+    { label: "Breathe out", dur: 6000, scale: 0.55, vibe: [50, 40, 50] }
+  ];
+
+  function vibrate(pattern) {
+    if (navigator && typeof navigator.vibrate === "function") { try { navigator.vibrate(pattern); } catch (e) {} }
+  }
+
+  function setPhase(p, cycle) {
+    els.breathPhase.textContent = p.label;
+    els.breathSub.textContent = "Cycle " + (cycle + 1) + " of " + CYCLES;
+    if (!reduceMotion) {
+      els.breathCircle.style.transitionDuration = (p.dur / 1000) + "s";
+      els.breathCircle.style.transform = "scale(" + p.scale + ")";
+    }
+    vibrate(p.vibe);
+  }
+
+  function stepBreath(cycle, phaseIdx) {
+    if (!breath.running) return;
+    if (cycle >= CYCLES) { finishBreath(); return; }
+    setPhase(PHASES[phaseIdx], cycle);
+    breath.timer = setTimeout(function () {
+      var nextPhase = phaseIdx + 1, nextCycle = cycle;
+      if (nextPhase >= PHASES.length) { nextPhase = 0; nextCycle = cycle + 1; }
+      stepBreath(nextCycle, nextPhase);
+    }, PHASES[phaseIdx].dur);
+  }
+
+  function beginBreath() {
+    breath.running = true;
+    breath.done = false;
+    els.breathStart.classList.add("hidden");
+    els.breathStop.classList.remove("hidden");
+    stepBreath(0, 0);
+  }
+
+  function finishBreath() {
+    breath.running = false;
+    breath.done = true;
+    els.breathStop.classList.add("hidden");
+    els.breathPhase.textContent = "Nicely done.";
+    els.breathSub.textContent = "Carry that calm back with you.";
+    if (!reduceMotion) { els.breathCircle.style.transitionDuration = "1.2s"; els.breathCircle.style.transform = "scale(.72)"; }
+    vibrate([40, 60, 40]);
+    els.breathStart.textContent = "Done";
+    els.breathStart.classList.remove("hidden");
+  }
+
+  function resetBreath() {
+    breath.running = false;
+    breath.done = false;
+    if (breath.timer) { clearTimeout(breath.timer); breath.timer = null; }
+    els.breathPhase.textContent = "A minute of breathing";
+    els.breathSub.textContent = "In for four, hold for four, out for six. Follow the circle.";
+    els.breathStart.textContent = "Begin";
+    els.breathStart.classList.remove("hidden");
+    els.breathStop.classList.add("hidden");
+    els.breathCircle.style.transitionDuration = "0s";
+    els.breathCircle.style.transform = "scale(.55)";
+  }
+
+  function onBreathKey(e) { if (e.key === "Escape") closeBreathing(); }
+
+  function openBreathing() {
+    resetBreath();
+    els.breathOverlay.classList.remove("hidden");
+    lastFocused = document.activeElement;
+    els.breathStart.focus();
+    document.addEventListener("keydown", onBreathKey);
+  }
+
+  function closeBreathing() {
+    breath.running = false;
+    if (breath.timer) { clearTimeout(breath.timer); breath.timer = null; }
+    vibrate(0);
+    els.breathOverlay.classList.add("hidden");
+    document.removeEventListener("keydown", onBreathKey);
+    if (lastFocused && lastFocused.focus) lastFocused.focus();
+  }
+
+  /* ============================================================
+     Settings + tabs
+     ============================================================ */
+  function updateKeyStatus() {
+    els.settingsStatus.textContent = AI.hasKey()
+      ? "A Gemini key is saved. Live replies will use Gemini (" + CONFIG.geminiModel + ")."
+      : "No key saved. In this app replies use the built in model. Outside it, Settle uses offline replies until you add a Gemini key.";
+  }
   function setView(view) {
     var onCheckin = view === "checkin";
     els.tabCheckin.setAttribute("aria-selected", onCheckin ? "true" : "false");
@@ -966,32 +1025,41 @@
     renderMoods();
     showQuote();
 
-    els.entry.addEventListener("input", syncReflectButton);
-    els.reflect.addEventListener("click", onReflect);
+    els.entry.addEventListener("input", syncComposer);
+    els.entry.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!els.reflect.disabled) onSend(); }
+    });
+    els.reflect.addEventListener("click", onSend);
+    els.restart.addEventListener("click", restartConversation);
+
+    els.breathStart.addEventListener("click", function () { if (breath.done) closeBreathing(); else beginBreath(); });
+    els.breathStop.addEventListener("click", closeBreathing);
+    els.breathClose.addEventListener("click", closeBreathing);
+    els.breathOverlay.addEventListener("click", function (e) { if (e.target === els.breathOverlay) closeBreathing(); });
+
     els.tabCheckin.addEventListener("click", function () { setView("checkin"); });
     els.tabPatterns.addEventListener("click", function () { setView("patterns"); });
     els.startFresh.addEventListener("click", function () {
       state.entries = [];
       saveEntries(state.entries);
-      clear(els.response);
       renderEntries();
     });
+
+    els.gear.addEventListener("click", function () { els.settings.classList.toggle("hidden"); });
+    els.saveKey.addEventListener("click", function () { var k = els.apikey.value.trim(); AI.setKey(k); Store.set(KEYS.apiKey, k); updateKeyStatus(); });
+    els.clearKey.addEventListener("click", function () { els.apikey.value = ""; AI.setKey(""); Store.set(KEYS.apiKey, ""); updateKeyStatus(); });
+
+    Store.get(KEYS.apiKey).then(function (k) { if (k) { AI.setKey(k); els.apikey.value = k; } updateKeyStatus(); });
 
     loadEntries().then(function (list) {
       if (list.length) { state.entries = list; renderEntries(); return; }
       return Store.get(KEYS.seeded).then(function (flag) {
-        if (flag) { renderEntries(); return; }       // user cleared earlier, respect that
+        if (flag) { renderEntries(); return; }
         var now = Date.now();
         state.entries = CONFIG.seed.map(function (s, i) {
-          return {
-            id: now + i,
-            ts: new Date(now - s.daysAgo * 86400000).toISOString(),
-            mood: s.mood,
-            text: s.text
-          };
+          return { id: now + i, ts: new Date(now - s.daysAgo * 86400000).toISOString(), mood: s.mood, text: s.text };
         });
-        return Promise.all([ saveEntries(state.entries), Store.set(KEYS.seeded, "1") ])
-          .then(function () { renderEntries(); });
+        return Promise.all([saveEntries(state.entries), Store.set(KEYS.seeded, "1")]).then(function () { renderEntries(); });
       });
     });
   }
