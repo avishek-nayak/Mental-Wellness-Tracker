@@ -1,0 +1,9 @@
+{
+  "name": "settle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Generative AI wellbeing companion for students during high stakes exams.",
+  "engines": {
+    "node": ">=18"
+  }
+}
